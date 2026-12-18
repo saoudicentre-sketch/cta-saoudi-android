@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">C.T.A. SAOUDI</string>
+    <string name="app_subtitle">الإدارة المالية والمحاسبية • بن مهيدي، ولاية الطارف</string>
+    <string name="currency_dzd">DZD</string>
+    <string name="splash_image_desc">شعار وواجهة بداية تطبيق C.T.A. SAOUDI للمراقبة التقنية للسيارات</string>
+    <string name="enter_app">الدخول إلى التطبيق</string>
+    <string name="main_menu">قائمة الرئيسية</string>
+    <string name="tab_charts">المنحنيات</string>
+    <string name="tab_income">المداخيل</string>
+    <string name="tab_salaries">الرواتب</string>
+    <string name="tab_taxes">الضرائب</string>
+    <string name="tab_daily">المصاريف</string>
+    <string name="sync_now">مزامنة وتحديث العمال</string>
+    <string name="add_worker">إضافة عامل</string>
+    <string name="print_a4">طباعة الحصيلة (A4)</string>
+    <string name="export_csv">تصدير CSV</string>
+    <string name="carry_forward">ترحيل الصافي المتبقي</string>
+    <string name="close">إغلاق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="add">إضافة</string>
+    <string name="delete">حذف</string>
+    <string name="previous_month">الشهر السابق</string>
+    <string name="next_month">الشهر الموالي</string>
+</resources>

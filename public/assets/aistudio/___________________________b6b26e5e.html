@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>C.T.A.SAOUDI - الإدارة المالية والمحاسبية (DZD)</title>
+
+    <meta name="theme-color" content="#2323ff">
+    <meta name="background-color" content="#121316">
+    <link id="pwa-manifest-link" rel="manifest">
+    <link id="pwa-apple-icon" rel="apple-touch-icon">
+    <link id="pwa-favicon" rel="icon" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#121316',
+                            900: '#1c1e24',
+                            800: '#27272a',
+                            700: '#3f3f46',
+                            600: '#52525b',
+                        },
+                        royal: {
+                            700: 'rgb(20, 20, 195)',
+                            600: 'rgb(35, 35, 255)',
+                            500: 'rgb(85, 95, 255)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #121316;
+            color: #f4f4f5;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #1c1e24; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgb(35, 35, 255); }
+
+        .card-titanium {
+            background: linear-gradient(145deg, #27272a 0%, #1c1e24 100%);
+            border: 1px solid #3f3f46;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+        }
+
+        .royal-btn {
+            background: linear-gradient(135deg, rgb(35, 35, 255) 0%, rgb(20, 20, 195) 100%);
+            border: 1px solid rgb(105, 115, 255);
+            box-shadow: 0 4px 15px rgba(35, 35, 255, 0.4);
+        }
+        .royal-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, rgb(65, 70, 255) 0%, rgb(35, 35, 255) 100%);
+        }
+
+        .dzd-bg-watermark {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+        .dzd-bg-watermark span {
+            font-family: 'JetBrains Mono', sans-serif;
+            font-size: clamp(110px, 24vw, 310px);
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            color: rgba(85, 95, 255, 0.18);
+            text-shadow:
+                0 0 25px rgba(35, 35, 255, 0.55),
+                0 0 65px rgba(59, 130, 246, 0.45),
+                0 0 120px rgba(35, 35, 255, 0.35);
+            transform: rotate(-12deg);
+            animation: dzdGlowPulse 3.5s ease-in-out infinite;
+        }
+
+        @keyframes dzdGlowPulse {
+            0%, 100% {
+                color: rgba(85, 95, 255, 0.12);
+                text-shadow:
+                    0 0 18px rgba(35, 35, 255, 0.35),
+                    0 0 50px rgba(59, 130, 246, 0.25),
+                    0 0 90px rgba(35, 35, 255, 0.2);
+            }
+            50% {
+                color: rgba(135, 145, 255, 0.28);
+                text-shadow:
+                    0 0 35px rgba(85, 95, 255, 0.85),
+                    0 0 85px rgba(35, 35, 255, 0.65),
+                    0 0 140px rgba(59, 130, 246, 0.5);
+            }
+        }
+        .rotating-logo-badge {
+            animation: spinColorLogo 6s linear infinite;
+        }
+
+        .drawer-closed {
+            transform: translateX(100%);
+            pointer-events: none;
+        }
+        .drawer-open {
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; font-size: 9.5pt; }
+            .no-print, .dzd-bg-watermark { display: none !important; }
+            .print-only { display: block !important; }
+            .card-titanium {
+                background: #ffffff !important;
+                border: 1px solid #999 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+            table { width: 100% !important; border-collapse: collapse !important; }
+            th, td { border: 1px solid #333 !important; padding: 5px 6px !important; color: #000 !important; }
+            th { background: #f3f4f6 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div class="dzd-bg-watermark" aria-hidden="true"><span>DZD</span></div>
+
+    <!-- ترويسة الطباعة -->
+    <div class="print-only hidden mb-5 border-b-2 border-black pb-3 text-center">
+        <h1 class="text-xl font-extrabold">C.T.A.SAOUDI - وكالة المراقبة التقنية للسيارات (بن مهيدي، ولاية الطارف)</h1>
+        <p class="text-sm mt-1">الحصيلة المالية والمحاسبية الشهرية (DZD)</p>
+        <p id="print-month-label" class="text-xs font-bold mt-1"></p>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="no-print bg-charcoal-900/95 backdrop-blur border-b border-charcoal-700 sticky top-0 z-30 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl rotating-logo-badge border flex items-center justify-center shadow-lg shrink-0 p-1.5">
+                        <svg viewBox="0 0 240 110" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 72 C24 54, 48 45, 76 43 C96 22, 128 16, 162 24 C182 29, 198 44, 214 54 C222 57, 227 54, 229 48 C231 43, 234 45, 232 52 C229 61, 221 66, 212 67" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M84 43 C102 27, 130 22, 158 29 C146 37, 132 42, 114 44 Z" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M66 69 C92 58, 125 53, 164 53" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M36 86 A22 22 0 0 1 80 86" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M162 86 A22 22 0 0 1 206 86" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M84 79 H114 L126 67 H152" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="156" cy="67" r="4.5" stroke="#ffffff" stroke-width="3.5" fill="rgb(35,35,255)"/>
+                            <path d="M92 91 H122 L132 81 H148" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="152" cy="81" r="4.5" stroke="#ffffff" stroke-width="3.5" fill="rgb(35,35,255)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold text-white">C.T.A.SAOUDI - الإدارة المالية والمحاسبية</h1>
+                        <p class="text-xs text-zinc-400">بن مهيدي • ولاية الطارف • منحنيات الأداء المالي (DZD)</p>
+                    </div>
+                </div>
+
+                <!-- الساعة والتاريخ -->
+                <div class="flex items-center justify-between lg:justify-end gap-4 bg-charcoal-950 px-4 py-2 rounded-xl border border-charcoal-700">
+                    <div class="text-right">
+                        <div id="live-date-gregorian" class="text-xs text-zinc-200 font-bold">--/--/----</div>
+                        <div id="live-date-hijri" class="text-[11px] text-[rgb(135,145,255)] font-semibold">--/--/---- هـ</div>
+                    </div>
+                    <div class="h-8 w-[1px] bg-charcoal-700"></div>
+                    <div class="flex items-center gap-2" dir="ltr">
+                        <i class="ph-duotone ph-clock text-[rgb(135,145,255)] text-2xl"></i>
+                        <span id="live-clock" class="font-mono text-xl sm:text-2xl font-bold text-white tracking-wider">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط اختيار الشهر وزر القائمة الرئيسية -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-3 border-t border-charcoal-800">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleRightDrawer(true)" class="royal-btn text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer">
+                        <i class="ph-bold ph-list text-lg"></i>
+                        <span>قائمة الرئيسية</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 bg-charcoal-950 border border-charcoal-700 rounded-xl px-3 py-1.5">
+                        <label for="finance-month-picker" class="text-xs font-bold text-zinc-300">الشهر:</label>
+                        <input type="month" id="finance-month-picker" onchange="onMonthChanged()" class="bg-transparent text-white text-xs sm:text-sm font-mono focus:outline-none">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية على اليمين (قائمة الرئيسية) -->
+    <div id="drawer-backdrop" onclick="toggleRightDrawer(false)" class="no-print hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40"></div>
+    <aside id="right-drawer" class="no-print fixed top-0 right-0 h-full w-full max-w-md bg-charcoal-950 border-l border-charcoal-700 z-50 drawer-closed transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="p-4 border-b border-charcoal-800 flex items-center justify-between bg-charcoal-900">
+            <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i class="ph-duotone ph-list text-[rgb(135,145,255)] text-xl"></i>
+                <span>قائمة الرئيسية</span>
+            </h2>
+            <button type="button" onclick="toggleRightDrawer(false)" class="text-zinc-400 hover:text-white p-1.5 rounded-lg bg-charcoal-800 cursor-pointer">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <div class="p-4 space-y-4 overflow-y-auto flex-grow">
+            <!-- روابط أقسام قائمة الرئيسية -->
+            <div class="grid grid-cols-2 gap-2 pb-3 border-b border-charcoal-800">
+                <button type="button" onclick="switchTab('charts'); toggleRightDrawer(false);" class="flex items-center gap-2 p-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 border border-charcoal-700 text-xs font-bold text-white cursor-pointer">
+                    <i class="ph-duotone ph-chart-line-up text-[rgb(135,145,255)] text-lg"></i>
+                    <span>المنحنيات البيانية</span>
+                </button>
+                <button type="button" onclick="switchTab('income'); toggleRightDrawer(false);" class="flex items-center gap-2 p-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 border border-emerald-700/50 text-xs font-bold text-emerald-300 cursor-pointer">
+                    <i class="ph-duotone ph-money text-emerald-400 text-lg"></i>
+                    <span>المداخيل اليومية</span>
+                </button>
+                <button type="button" onclick="switchTab('salaries'); toggleRightDrawer(false);" class="flex items-center gap-2 p-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 border border-amber-700/50 text-xs font-bold text-amber-300 cursor-pointer">
+                    <i class="ph-duotone ph-users-three text-amber-400 text-lg"></i>
+                    <span>الرواتب والتسبيقات</span>
+                </button>
+                <button type="button" onclick="switchTab('taxes'); toggleRightDrawer(false);" class="flex items-center gap-2 p-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 border border-red-800/50 text-xs font-bold text-red-300 cursor-pointer">
+                    <i class="ph-duotone ph-bank text-red-400 text-lg"></i>
+                    <span>الضرائب والغرامات</span>
+                </button>
+                <button type="button" onclick="switchTab('daily'); toggleRightDrawer(false);" class="col-span-2 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 border border-charcoal-700 text-xs font-bold text-zinc-200 cursor-pointer">
+                    <i class="ph-duotone ph-receipt text-sky-400 text-lg"></i>
+                    <span>المصاريف اليومية</span>
+                </button>
+            </div>
+
+            <!-- بطاقات الأرقام الرئيسية -->
+            <div class="grid grid-cols-1 gap-3">
+                <div class="bg-charcoal-900 border border-emerald-700/50 rounded-xl p-3.5">
+                    <span class="block text-xs text-zinc-400 font-bold">إجمالي المتاح (المداخيل + المرحّل + آلة التغليف)</span>
+                    <div id="kpi-total-available" class="text-xl font-black font-mono text-emerald-400 mt-1">0.00 DZD</div>
+                    <div id="kpi-income-sub" class="text-[11px] text-zinc-400 mt-1">مداخيل الشهر: 0.00 | مرحّل: 0.00</div>
+                    <div id="kpi-income-breakdown" class="text-[11px] text-emerald-300/90 mt-1 font-bold">مداخيل الفحص: 0.00 | آلة التغليف: 0.00</div>
+                </div>
+
+                <div class="bg-charcoal-900 border border-amber-700/50 rounded-xl p-3.5">
+                    <span class="block text-xs text-zinc-400 font-bold">إجمالي الرواتب والتسبيقات</span>
+                    <div id="kpi-salaries-total" class="text-xl font-black font-mono text-amber-300 mt-1">0.00 DZD</div>
+                    <div id="kpi-salaries-sub" class="text-[11px] text-zinc-400 mt-1">تسبيقات: 0.00 | متبقي للعمال: 0.00</div>
+                </div>
+
+                <div class="bg-charcoal-900 border border-red-800/50 rounded-xl p-3.5">
+                    <span class="block text-xs text-zinc-400 font-bold">الضرائب والغرامات والمصاريف اليومية</span>
+                    <div id="kpi-taxes-expenses-total" class="text-xl font-black font-mono text-red-400 mt-1">0.00 DZD</div>
+                    <div id="kpi-taxes-sub" class="text-[11px] text-zinc-400 mt-1">ضرائب وغرامات: 0.00 | يومية: 0.00</div>
+                </div>
+
+                <div class="bg-charcoal-900 border border-[rgb(85,95,255)] rounded-xl p-3.5">
+                    <span class="block text-xs text-zinc-300 font-bold">الصافي المتبقي في الصندوق</span>
+                    <div id="kpi-net-remaining" class="text-2xl font-black font-mono text-white mt-1">0.00 DZD</div>
+                    <div id="kpi-net-status" class="text-[11px] text-[rgb(135,145,255)] mt-1 font-bold">-</div>
+                </div>
+            </div>
+
+            <!-- إدخال مداخيل الشهر والمرحّل -->
+            <div class="bg-charcoal-900 border border-charcoal-700 rounded-xl p-3.5 space-y-3">
+                <div>
+                    <label for="monthly-income-input" class="block text-xs font-bold text-emerald-400 mb-1">مداخيل الشهر (مجموع المداخيل اليومية) (DZD)</label>
+                    <input type="text" inputmode="decimal" id="monthly-income-input" readonly
+                        placeholder="0.00"
+                        class="w-full bg-charcoal-950/80 border border-emerald-700/60 rounded-lg px-3 py-2 font-mono text-sm text-emerald-300 cursor-not-allowed focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="carried-in-input" class="block text-xs font-bold text-sky-400 mb-1">المبلغ المرحّل من الشهر السابق (DZD)</label>
+                    <input type="text" inputmode="decimal" id="carried-in-input"
+                        oninput="handleDirectNumberInput('month', 'carriedIn', this)"
+                        onchange="flushCloudSaveNow()" placeholder="0.00"
+                        class="w-full bg-charcoal-950 border border-sky-700/60 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-sky-400">
+                </div>
+
+                <button type="button" onclick="transferRemainingToNextMonth()" class="w-full royal-btn text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span>ترحيل الصافي المتبقي إلى <span id="next-month-badge" class="font-mono">----/--</span></span>
+                </button>
+                <div id="carried-out-info" class="hidden text-[11px] text-emerald-400 font-bold text-center"></div>
+            </div>
+
+            <!-- تفصيل كافة البنود -->
+            <div>
+                <h3 class="text-xs font-bold text-zinc-300 mb-2">تفصيل الضرائب والمصاريف للشهر الحالي:</h3>
+                <div id="all-items-breakdown-grid" class="grid grid-cols-2 gap-2 text-xs"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- القسم 1: المنحنيات البيانية -->
+        <div id="view-charts" class="tab-view space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="card-titanium rounded-2xl p-4 lg:col-span-2">
+                    <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="ph-duotone ph-trend-up text-[rgb(135,145,255)] text-lg"></i>
+                        <span>تطور المداخيل والمصاريف والصافي عبر الأشهر (DZD)</span>
+                    </h3>
+                    <div class="relative h-72 w-full">
+                        <canvas id="trendLineChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card-titanium rounded-2xl p-4">
+                    <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="ph-duotone ph-chart-donut text-amber-400 text-lg"></i>
+                        <span>توزيع مصاريف الشهر الحالي</span>
+                    </h3>
+                    <div class="relative h-72 w-full">
+                        <canvas id="expensesDoughnutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-titanium rounded-2xl p-4">
+                <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="ph-duotone ph-chart-bar text-emerald-400 text-lg"></i>
+                    <span>مقارنة الضرائب والاشتراكات والغرامات (DZD)</span>
+                </h3>
+                <div class="relative h-72 w-full">
+                    <canvas id="taxesBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم 1.5: المداخيل اليومية (إيرادات الفحص + آلة التغليف) -->
+        <div id="view-income" class="tab-view hidden space-y-5">
+            <!-- ملخص المداخيل الشهرية -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="card-titanium rounded-2xl p-4 border-r-4 border-r-emerald-500">
+                    <span class="block text-xs text-zinc-400 font-bold">إجمالي مداخيل الفحص (Recette)</span>
+                    <div id="income-recette-month-total" class="text-xl font-black font-mono text-emerald-400 mt-1">0.00 DZD</div>
+                </div>
+                <div class="card-titanium rounded-2xl p-4 border-r-4 border-r-sky-500">
+                    <span class="block text-xs text-zinc-400 font-bold">إجمالي آلة التغليف (Plastifieuse)</span>
+                    <div id="income-plastifieuse-month-total" class="text-xl font-black font-mono text-sky-400 mt-1">0.00 DZD</div>
+                </div>
+                <div class="card-titanium rounded-2xl p-4 border-r-4 border-r-[rgb(85,95,255)]">
+                    <span class="block text-xs text-zinc-300 font-bold">المجموع الكلي للمداخيل اليومية في الشهر</span>
+                    <div id="income-all-month-total" class="text-xl font-black font-mono text-white mt-1">0.00 DZD</div>
+                </div>
+            </div>
+
+            <!-- نموذج إضافة مدخول يومي -->
+            <div class="card-titanium rounded-2xl p-5 space-y-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 border-b border-charcoal-700 pb-3">
+                    <i class="ph-duotone ph-money text-emerald-400 text-xl"></i>
+                    <span>إضافة مدخول يومي (DZD)</span>
+                </h2>
+
+                <form onsubmit="addDailyIncome(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label for="daily-inc-date" class="block text-xs font-bold text-zinc-300 mb-1">التاريخ</label>
+                        <input type="date" id="daily-inc-date" required
+                            class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <div>
+                        <label for="daily-inc-type" class="block text-xs font-bold text-zinc-300 mb-1">نوع المدخول</label>
+                        <select id="daily-inc-type" class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            <option value="recette">مداخيل الفحص (Recette)</option>
+                            <option value="plastifieuse">آلة التغليف (Plastifieuse)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="daily-inc-note" class="block text-xs font-bold text-zinc-300 mb-1">ملاحظة / بيان (اختياري)</label>
+                        <input type="text" id="daily-inc-note" placeholder="مثال: عدد السيارات أو التفاصيل..."
+                            class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <div>
+                        <label for="daily-inc-amount" class="block text-xs font-bold text-zinc-300 mb-1">المبلغ (DZD)</label>
+                        <div class="flex gap-2">
+                            <input type="number" step="0.01" min="0.01" id="daily-inc-amount" required placeholder="0.00"
+                                class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500">
+                            <button type="submit" class="royal-btn text-white font-bold px-4 rounded-xl text-sm shrink-0 cursor-pointer">
+                                إضافة
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- جدول المداخيل اليومية -->
+            <div class="card-titanium rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-charcoal-950/90 border-b border-charcoal-700 text-xs font-bold text-zinc-300">
+                                <th class="py-3 px-4">التاريخ</th>
+                                <th class="py-3 px-4">النوع</th>
+                                <th class="py-3 px-4">البيان / الملاحظة</th>
+                                <th class="py-3 px-4">المبلغ (DZD)</th>
+                                <th class="py-3 px-4 text-center no-print">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daily-income-tbody" class="divide-y divide-charcoal-700/70 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="empty-daily-income-msg" class="hidden py-10 text-center text-zinc-400 text-sm">
+                    لا توجد مداخيل يومية مسجلة في هذا الشهر.
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم 2: الرواتب والتسبيقات -->
+        <div id="view-salaries" class="tab-view hidden space-y-5">
+            <div class="card-titanium rounded-2xl overflow-hidden">
+                <div class="p-4 border-b border-charcoal-700 flex items-center justify-between">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="ph-duotone ph-users-three text-amber-400 text-xl"></i>
+                        <span>رواتب وتسبيقات العمال للشهر المحدد</span>
+                    </h2>
+                    <button type="button" onclick="openAddWorkerModal()" class="px-3 py-1.5 rounded-lg bg-emerald-700/25 hover:bg-emerald-700/40 text-emerald-300 border border-emerald-600/40 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="ph-bold ph-user-plus"></i>
+                        <span>إضافة عامل</span>
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-charcoal-950/90 border-b border-charcoal-700 text-xs font-bold text-zinc-300">
+                                <th class="py-3 px-4">العامل</th>
+                                <th class="py-3 px-4">الراتب الشهري (DZD)</th>
+                                <th class="py-3 px-4">التسبيق الممنوح (DZD)</th>
+                                <th class="py-3 px-4">الباقي المستحق للعامل</th>
+                                <th class="py-3 px-4">المخصوم فعلياً في الشهر</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salaries-table-body" class="divide-y divide-charcoal-700/70 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="empty-workers-salary-msg" class="hidden py-10 text-center text-zinc-400 text-sm">
+                    لا يوجد عمال حالياً. اضغط على «مزامنة وتحديث العمال» أو «إضافة عامل».
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم 3: الضرائب والغرامات -->
+        <div id="view-taxes" class="tab-view hidden space-y-5">
+            <div class="card-titanium rounded-2xl p-5 space-y-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 border-b border-charcoal-700 pb-3">
+                    <i class="ph-duotone ph-bank text-[rgb(135,145,255)] text-xl"></i>
+                    <span>الضرائب، الاشتراكات الاجتماعية، شراء المحاضر والغرامات (DZD)</span>
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-ifu" class="block text-xs font-extrabold text-white mb-1">IFU</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">الضريبة الجزافية الوحيدة</span>
+                        <input type="text" inputmode="decimal" id="tax-ifu"
+                            oninput="handleDirectNumberInput('tax', 'ifu', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-g50" class="block text-xs font-extrabold text-white mb-1">G50</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">التصريح الشهري G50</span>
+                        <input type="text" inputmode="decimal" id="tax-g50"
+                            oninput="handleDirectNumberInput('tax', 'g50', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-taxe" class="block text-xs font-extrabold text-white mb-1">Taxe</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">رسوم وضرائب أخرى</span>
+                        <input type="text" inputmode="decimal" id="tax-taxe"
+                            oninput="handleDirectNumberInput('tax', 'taxe', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-tpf" class="block text-xs font-extrabold text-white mb-1">TPF (Taxe Parafiscale)</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">الرسم شبه الجبائي</span>
+                        <input type="text" inputmode="decimal" id="tax-tpf"
+                            oninput="handleDirectNumberInput('tax', 'tpf', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-cnas" class="block text-xs font-extrabold text-white mb-1">CNAS</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">الضمان الاجتماعي للأجراء</span>
+                        <input type="text" inputmode="decimal" id="tax-cnas"
+                            oninput="handleDirectNumberInput('tax', 'cnas', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-casnos" class="block text-xs font-extrabold text-white mb-1">CASNOS</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">الضمان الاجتماعي لغير الأجراء</span>
+                        <input type="text" inputmode="decimal" id="tax-casnos"
+                            oninput="handleDirectNumberInput('tax', 'casnos', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-irg" class="block text-xs font-extrabold text-white mb-1">IRG</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">الضريبة على الدخل الإجمالي</span>
+                        <input type="text" inputmode="decimal" id="tax-irg"
+                            oninput="handleDirectNumberInput('tax', 'irg', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-charcoal-700/80 rounded-xl p-3.5">
+                        <label for="tax-pv-vignettes" class="block text-xs font-extrabold text-white mb-1">Achat PV et Vignettes</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">شراء محاضر الفحص والقسائم</span>
+                        <input type="text" inputmode="decimal" id="tax-pv-vignettes"
+                            oninput="handleDirectNumberInput('tax', 'pvVignettes', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-charcoal-600 rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="bg-charcoal-950/80 border border-red-800/50 rounded-xl p-3.5">
+                        <label for="tax-fines" class="block text-xs font-extrabold text-red-400 mb-1">الغرامات المالية (Amendes)</label>
+                        <span class="block text-[11px] text-zinc-400 mb-2">غرامات تأخير أو مخالفات</span>
+                        <input type="text" inputmode="decimal" id="tax-fines"
+                            oninput="handleDirectNumberInput('tax', 'fines', this)"
+                            onchange="flushCloudSaveNow()" placeholder="0.00"
+                            class="w-full bg-charcoal-900 border border-red-700/60 rounded-lg px-3 py-2 font-mono text-sm text-red-300 focus:outline-none focus:border-red-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم 4: المصاريف اليومية -->
+        <div id="view-daily" class="tab-view hidden space-y-5">
+            <div class="card-titanium rounded-2xl p-5 space-y-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 border-b border-charcoal-700 pb-3">
+                    <i class="ph-duotone ph-receipt text-[rgb(135,145,255)] text-xl"></i>
+                    <span>إضافة مصروف يومي (DZD)</span>
+                </h2>
+
+                <form onsubmit="addDailyExpense(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label for="daily-exp-date" class="block text-xs font-bold text-zinc-300 mb-1">التاريخ</label>
+                        <input type="date" id="daily-exp-date" required
+                            class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="daily-exp-label" class="block text-xs font-bold text-zinc-300 mb-1">بيان المصروف اليومي</label>
+                        <input type="text" id="daily-exp-label" required placeholder="مثال: تنظيف، كهرباء، قرطاسية، صيانة..."
+                            class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                    </div>
+
+                    <div>
+                        <label for="daily-exp-amount" class="block text-xs font-bold text-zinc-300 mb-1">المبلغ (DZD)</label>
+                        <div class="flex gap-2">
+                            <input type="number" step="0.01" min="0.01" id="daily-exp-amount" required placeholder="0.00"
+                                class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                            <button type="submit" class="royal-btn text-white font-bold px-4 rounded-xl text-sm shrink-0 cursor-pointer">
+                                إضافة
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-titanium rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-charcoal-950/90 border-b border-charcoal-700 text-xs font-bold text-zinc-300">
+                                <th class="py-3 px-4">التاريخ</th>
+                                <th class="py-3 px-4">البيان</th>
+                                <th class="py-3 px-4">المبلغ (DZD)</th>
+                                <th class="py-3 px-4 text-center no-print">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daily-expenses-tbody" class="divide-y divide-charcoal-700/70 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="empty-daily-msg" class="hidden py-10 text-center text-zinc-400 text-sm">
+                    لا توجد مصاريف يومية مسجلة في هذا الشهر.
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط المزامنة والإجراءات السفلية -->
+        <footer class="no-print card-titanium rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+                <span id="sync-status-badge" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
+                    <i class="ph-fill ph-cloud-check"></i>
+                    <span>جاهز</span>
+                </span>
+                <button type="button" onclick="syncWorkersAndFinance(false)" class="px-3.5 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-zinc-200 border border-charcoal-600 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i class="ph-bold ph-arrows-clockwise text-sky-400"></i>
+                    <span>مزامنة وتحديث العمال</span>
+                </button>
+                <button type="button" onclick="openAddWorkerModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700/25 hover:bg-emerald-700/40 text-emerald-300 border border-emerald-600/40 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i class="ph-bold ph-user-plus"></i>
+                    <span>إضافة عامل</span>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="window.print()" class="royal-btn text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                    <i class="ph-bold ph-printer"></i>
+                    <span>طباعة الحصيلة (A4)</span>
+                </button>
+                <button type="button" onclick="exportFinanceCSV()" class="px-4 py-2 rounded-xl bg-emerald-700/25 hover:bg-emerald-700/40 text-emerald-300 border border-emerald-600/40 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                    <i class="ph-bold ph-file-xls"></i>
+                    <span>تصدير CSV</span>
+                </button>
+                <button type="button" onclick="openSourceCodeModal()" class="px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-sky-300 border border-sky-500/30 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                    <i class="ph-bold ph-code"></i>
+                    <span>نسخ الكود (HTML)</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- نافذة إضافة عامل سريع -->
+    <div id="add-worker-modal" class="no-print fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-charcoal-900 border border-charcoal-600 rounded-2xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-charcoal-700 pb-3 mb-4">
+                <h3 class="text-base font-bold text-white">إضافة عامل جديد</h3>
+                <button type="button" onclick="closeAddWorkerModal()" class="text-zinc-400 hover:text-white cursor-pointer">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="saveQuickWorker(event)" class="space-y-3">
+                <div>
+                    <label for="quick-worker-name" class="block text-xs font-bold text-zinc-300 mb-1">اسم العامل *</label>
+                    <input type="text" id="quick-worker-name" required class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm text-white">
+                </div>
+                <div>
+                    <label for="quick-worker-role" class="block text-xs font-bold text-zinc-300 mb-1">المنصب *</label>
+                    <input type="text" id="quick-worker-role" required class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm text-white">
+                </div>
+                <div>
+                    <label for="quick-worker-salary" class="block text-xs font-bold text-zinc-300 mb-1">الراتب الشهري (اختياري)</label>
+                    <input type="number" step="0.01" id="quick-worker-salary" class="w-full bg-charcoal-950 border border-charcoal-600 rounded-xl px-3 py-2 text-sm font-mono text-white">
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-charcoal-700">
+                    <button type="button" onclick="closeAddWorkerModal()" class="px-4 py-2 rounded-xl bg-charcoal-800 text-zinc-300 text-xs font-bold cursor-pointer">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl royal-btn text-white text-xs font-bold cursor-pointer">حفظ العامل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة نسخ الكود المصدري -->
+    <div id="source-code-modal" class="no-print fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-charcoal-900 border border-charcoal-600 rounded-2xl max-w-2xl w-full p-5 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-charcoal-700 pb-3">
+                <h3 class="text-sm font-bold text-white">الكود المصدري الكامل (finance_agence.html)</h3>
+                <button type="button" onclick="closeSourceCodeModal()" class="text-zinc-400 hover:text-white cursor-pointer">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <textarea id="source-code-textarea" readonly dir="ltr" rows="10" class="w-full bg-charcoal-950 border border-charcoal-700 rounded-xl p-3 text-xs font-mono text-zinc-200"></textarea>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="downloadHTMLFile()" class="px-4 py-2 rounded-xl bg-charcoal-800 text-sky-300 border border-sky-500/40 text-xs font-bold cursor-pointer">تنزيل HTML</button>
+                <button type="button" onclick="copySourceHTML()" class="px-5 py-2 rounded-xl royal-btn text-white text-xs font-bold cursor-pointer">نسخ الكود</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="no-print fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+
+    <script>
+        const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbygJimNJXVx2fL70HFNUHthqQl9bln948hfTwyxdQRmR9Z2W78VNxYKxhaJK1MI67_U/exec';
+
+        const STORAGE_KEYS = {
+            FINANCE: 'cta_saoudi_finance_v1',
+            WORKERS: 'cta_saoudi_workers_v4',
+            SETTINGS: 'cta_saoudi_settings_v4'
+        };
+
+        let sharedSettings = {
+            agencyName: 'C.T.A.SAOUDI - وكالة المراقبة التقنية للسيارات (بن مهيدي، الطارف)',
+            defaultStartTime: '07:00',
+            defaultEndTime: '17:00',
+            graceMinutes: 10
+        };
+        let workers = [];
+        let financeState = {
+            currentMonth: getCurrentMonthStr(),
+            months: {}
+        };
+
+        let saveDebounceTimer = null;
+        let hasUnsavedChanges = false;
+        let trendChartInstance = null;
+        let doughnutChartInstance = null;
+        let taxesBarChartInstance = null;
+
+        function getTodayStr() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function getCurrentMonthStr() {
+            return getTodayStr().slice(0, 7);
+        }
+
+        function getNextMonthStr(ym) {
+            const [y, m] = String(ym || getCurrentMonthStr()).split('-').map(Number);
+            if (!y || !m) return '';
+            const nextDate = new Date(y, m, 1);
+            return `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function parseNum(v) {
+            if (typeof v === 'number') return isFinite(v) ? v : 0;
+            const cleaned = String(v || '').replace(',', '.').replace(/[^0-9.-]/g, '');
+            const n = parseFloat(cleaned);
+            return isFinite(n) ? n : 0;
+        }
+
+        function formatDZD(val) {
+            return parseNum(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DZD';
+        }
+
+        function normalizeTaxesObj(t) {
+            const src = (t && typeof t === 'object') ? t : {};
+            return {
+                ifu: parseNum(src.ifu),
+                g50: parseNum(src.g50),
+                taxe: parseNum(src.taxe),
+                tpf: parseNum(src.tpf),
+                cnas: parseNum(src.cnas),
+                casnos: parseNum(src.casnos),
+                irg: parseNum(src.irg),
+                pvVignettes: parseNum(src.pvVignettes),
+                fines: parseNum(src.fines)
+            };
+        }
+
+        function ensureMonthData(ym) {
+            if (!financeState.months || typeof financeState.months !== 'object') {
+                financeState.months = {};
+            }
+            if (!financeState.months[ym] || typeof financeState.months[ym] !== 'object') {
+                financeState.months[ym] = {
+                    income: 0,
+                    carriedIn: 0,
+                    carriedOutToNextMonth: 0,
+                    workerFinance: {},
+                    taxes: normalizeTaxesObj({}),
+                    dailyExpenses: [],
+                    dailyIncomes: [],
+                    updatedAt: new Date().toISOString()
+                };
+            } else {
+                const m = financeState.months[ym];
+                m.income = parseNum(m.income);
+                m.carriedIn = parseNum(m.carriedIn);
+                m.carriedOutToNextMonth = parseNum(m.carriedOutToNextMonth);
+                if (!m.workerFinance || typeof m.workerFinance !== 'object') m.workerFinance = {};
+                m.taxes = normalizeTaxesObj(m.taxes);
+                if (!Array.isArray(m.dailyExpenses)) m.dailyExpenses = [];
+                if (!Array.isArray(m.dailyIncomes)) m.dailyIncomes = [];
+            }
+            return financeState.months[ym];
+        }
+
+        function initPWA() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 192;
+                canvas.height = 192;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = 'rgb(35,35,255)';
+                ctx.fillRect(0, 0, 192, 192);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 42px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('DZD', 96, 96);
+                const iconUrl = canvas.toDataURL('image/png');
+                const appleIcon = document.getElementById('pwa-apple-icon');
+                const favIcon = document.getElementById('pwa-favicon');
+                if (appleIcon) appleIcon.href = iconUrl;
+                if (favIcon) favIcon.href = iconUrl;
+            } catch (e) {}
+        }
+
+        function loadLocalState() {
+            try {
+                const s = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                const w = localStorage.getItem(STORAGE_KEYS.WORKERS);
+                const f = localStorage.getItem(STORAGE_KEYS.FINANCE);
+
+                if (s) {
+                    const parsedS = JSON.parse(s);
+                    sharedSettings = { ...sharedSettings, ...parsedS };
+                    if (parsedS.financeData && parsedS.financeData.months) {
+                        financeState.months = { ...parsedS.financeData.months, ...financeState.months };
+                    }
+                }
+                if (w) {
+                    const parsedW = JSON.parse(w);
+                    if (Array.isArray(parsedW)) workers = parsedW;
+                }
+                if (f) {
+                    const parsedF = JSON.parse(f);
+                    if (parsedF && typeof parsedF === 'object') {
+                        if (parsedF.currentMonth) financeState.currentMonth = parsedF.currentMonth;
+                        if (parsedF.months && typeof parsedF.months === 'object') {
+                            financeState.months = { ...financeState.months, ...parsedF.months };
+                        }
+                    }
+                }
+            } catch (e) {}
+            ensureMonthData(financeState.currentMonth || getCurrentMonthStr());
+        }
+
+        function saveLocalState() {
+            try {
+                const ym = financeState.currentMonth || getCurrentMonthStr();
+                const m = ensureMonthData(ym);
+                m.updatedAt = new Date().toISOString();
+                localStorage.setItem(STORAGE_KEYS.FINANCE, JSON.stringify(financeState));
+                localStorage.setItem(STORAGE_KEYS.WORKERS, JSON.stringify(workers));
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+                    ...sharedSettings,
+                    financeData: { updatedAt: new Date().toISOString(), months: financeState.months }
+                }));
+            } catch (e) {}
+        }
+
+        function setSyncBadge(status, text = '') {
+            const badge = document.getElementById('sync-status-badge');
+            if (!badge) return;
+            if (status === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-[#ff6b2b]';
+                badge.innerHTML = `<i class="ph-bold ph-arrows-clockwise animate-spin"></i><span>${text || 'جاري المزامنة...'}</span>`;
+            } else if (status === 'synced') {
+                const timeStr = new Date().toTimeString().slice(0, 5);
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400';
+                badge.innerHTML = `<i class="ph-fill ph-cloud-check"></i><span>متصل ومحفوظ (${timeStr})</span>`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-red-400';
+                badge.innerHTML = `<i class="ph-fill ph-cloud-slash"></i><span>${text || 'محفوظ محلياً'}</span>`;
+            }
+        }
+
+        function scheduleCloudSave() {
+            hasUnsavedChanges = true;
+            saveLocalState();
+            setSyncBadge('syncing', 'جاري الحفظ...');
+            if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+            saveDebounceTimer = setTimeout(() => {
+                pushToCloud(true);
+            }, 900);
+        }
+
+        function flushCloudSaveNow() {
+            if (saveDebounceTimer) {
+                clearTimeout(saveDebounceTimer);
+                saveDebounceTimer = null;
+            }
+            if (hasUnsavedChanges) {
+                pushToCloud(true);
+            }
+        }
+
+        function buildCompactFinancePayload() {
+            const compactMonths = {};
+            Object.keys(financeState.months || {}).forEach(ym => {
+                const m = ensureMonthData(ym);
+                compactMonths[ym] = {
+                    income: parseNum(m.income),
+                    carriedIn: parseNum(m.carriedIn),
+                    carriedOutToNextMonth: parseNum(m.carriedOutToNextMonth),
+                    workerFinance: m.workerFinance || {},
+                    taxes: normalizeTaxesObj(m.taxes),
+                    dailyExpenses: Array.isArray(m.dailyExpenses) ? m.dailyExpenses : [],
+                    dailyIncomes: Array.isArray(m.dailyIncomes) ? m.dailyIncomes : [],
+                    updatedAt: m.updatedAt || new Date().toISOString()
+                };
+            });
+
+            return {
+                version: '4.2',
+                updatedAt: new Date().toISOString(),
+                workers: workers,
+                finance: {
+                    updatedAt: new Date().toISOString(),
+                    months: compactMonths
+                },
+                settings: {
+                    ...sharedSettings,
+                    financeData: {
+                        updatedAt: new Date().toISOString(),
+                        months: compactMonths
+                    }
+                }
+            };
+        }
+
+        function callAppsScriptJSONP(paramsObj) {
+            return new Promise((resolve, reject) => {
+                const cbName = 'ctaFinCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                let done = false;
+
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                };
+
+                const timer = setTimeout(() => {
+                    if (!done) {
+                        done = true;
+                        cleanup();
+                        reject(new Error('Timeout'));
+                    }
+                }, 12000);
+
+                window[cbName] = function(resp) {
+                    if (!done) {
+                        done = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        resolve(resp);
+                    }
+                };
+
+                const parts = [`callback=${encodeURIComponent(cbName)}`, `t=${Date.now()}`];
+                Object.keys(paramsObj || {}).forEach(k => {
+                    parts.push(`${encodeURIComponent(k)}=${encodeURIComponent(paramsObj[k])}`);
+                });
+
+                script.src = `${CLOUD_SYNC_URL}?${parts.join('&')}`;
+                script.onerror = () => {
+                    if (!done) {
+                        done = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        reject(new Error('Network Error'));
+                    }
+                };
+                document.head.appendChild(script);
+            });
+        }
+
+        async function pullFromCloud(silent = true) {
+            if (hasUnsavedChanges) return;
+            setSyncBadge('syncing', 'جاري التحديث...');
+            try {
+                const cloudData = await callAppsScriptJSONP({ action: 'read' });
+                if (cloudData && typeof cloudData === 'object') {
+                    if (Array.isArray(cloudData.workers) && cloudData.workers.length > 0) {
+                        workers = cloudData.workers;
+                    }
+                    if (cloudData.settings && typeof cloudData.settings === 'object') {
+                        sharedSettings = { ...sharedSettings, ...cloudData.settings };
+                    }
+                    const cloudMonths = (cloudData.finance && cloudData.finance.months) ||
+                        (cloudData.settings && cloudData.settings.financeData && cloudData.settings.financeData.months) || null;
+
+                    if (cloudMonths && typeof cloudMonths === 'object' && !hasUnsavedChanges) {
+                        Object.keys(cloudMonths).forEach(ym => {
+                            const cm = cloudMonths[ym];
+                            if (!cm || typeof cm !== 'object') return;
+                            const lm = financeState.months[ym];
+                            if (!lm || (cm.updatedAt && (!lm.updatedAt || cm.updatedAt > lm.updatedAt))) {
+                                financeState.months[ym] = {
+                                    income: parseNum(cm.income),
+                                    carriedIn: parseNum(cm.carriedIn),
+                                    carriedOutToNextMonth: parseNum(cm.carriedOutToNextMonth),
+                                    workerFinance: cm.workerFinance || {},
+                                    taxes: normalizeTaxesObj(cm.taxes),
+                                    dailyExpenses: Array.isArray(cm.dailyExpenses) ? cm.dailyExpenses : [],
+                                    dailyIncomes: Array.isArray(cm.dailyIncomes) ? cm.dailyIncomes : [],
+                                    updatedAt: cm.updatedAt || new Date().toISOString()
+                                };
+                            }
+                        });
+                    }
+
+                    saveLocalState();
+                    renderAll();
+                    setSyncBadge('synced');
+                    if (!silent) showToast('تم تحديث البيانات من Google Sheets', 'success');
+                }
+            } catch (err) {
+                setSyncBadge('offline', 'محفوظ محلياً');
+                if (!silent) showToast('تعذر الاتصال بالسحابة؛ يتم العمل بالنسخة المحلية', 'warning');
+            }
+        }
+
+        async function pushToCloud(silent = true) {
+            setSyncBadge('syncing', 'جاري الحفظ...');
+            const payload = buildCompactFinancePayload();
+            const serialized = JSON.stringify(payload);
+            let postSent = false;
+
+            try {
+                fetch(CLOUD_SYNC_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: serialized
+                }).catch(() => {});
+                postSent = true;
+            } catch (e) {}
+
+            try {
+                if (serialized.length < 3500) {
+                    const res = await callAppsScriptJSONP({
+                        action: 'save',
+                        payload: serialized
+                    });
+                    if (res && res.status === 'saved') {
+                        hasUnsavedChanges = false;
+                        setSyncBadge('synced');
+                        if (!silent) showToast('تم حفظ جميع البيانات في Google Sheets', 'success');
+                        return;
+                    }
+                }
+                if (postSent) {
+                    hasUnsavedChanges = false;
+                    setSyncBadge('synced');
+                    if (!silent) showToast('تم إرسال البيانات للسحابة وحفظها محلياً', 'success');
+                }
+            } catch (err) {
+                if (postSent) {
+                    hasUnsavedChanges = false;
+                    setSyncBadge('synced');
+                    if (!silent) showToast('تم إرسال البيانات للسحابة وحفظها محلياً', 'success');
+                } else {
+                    setSyncBadge('offline', 'محفوظ محلياً');
+                    if (!silent) showToast('تعذر الوصول للسحابة؛ تم الحفظ محلياً', 'warning');
+                }
+            }
+        }
+
+        function updateHeaderClockAndDates() {
+            try {
+                const now = new Date();
+                const clockEl = document.getElementById('live-clock');
+                const gregEl = document.getElementById('live-date-gregorian');
+                const hijriEl = document.getElementById('live-date-hijri');
+                if (clockEl) clockEl.textContent = now.toTimeString().split(' ')[0];
+                if (gregEl) {
+                    gregEl.textContent = now.toLocaleDateString('ar-DZ', {
+                        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                    });
+                }
+                if (hijriEl) {
+                    hijriEl.textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+                        day: 'numeric', month: 'long', year: 'numeric'
+                    }).format(now);
+                }
+            } catch (e) {}
+        }
+
+        function toggleRightDrawer(open = null) {
+            const drawer = document.getElementById('right-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+            if (!drawer || !backdrop) return;
+            const shouldOpen = open !== null ? open : drawer.classList.contains('drawer-closed');
+            if (shouldOpen) {
+                drawer.classList.remove('drawer-closed');
+                drawer.classList.add('drawer-open');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('drawer-closed');
+                drawer.classList.remove('drawer-open');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const targetView = document.getElementById('view-' + tabName);
+            if (targetView) targetView.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.style.backgroundColor = '';
+                btn.classList.remove('text-white', 'border-[rgb(110,120,255)]', 'font-bold');
+                btn.classList.add('bg-charcoal-800', 'text-zinc-300', 'border-charcoal-600', 'font-semibold');
+            });
+
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-charcoal-800', 'text-zinc-300', 'border-charcoal-600', 'font-semibold');
+                activeBtn.classList.add('text-white', 'border-[rgb(110,120,255)]', 'font-bold');
+                activeBtn.style.backgroundColor = 'rgb(35, 35, 255)';
+            }
+            renderAll();
+        }
+
+        function onMonthChanged() {
+            const picker = document.getElementById('finance-month-picker');
+            if (!picker || !picker.value) return;
+            financeState.currentMonth = picker.value;
+            ensureMonthData(financeState.currentMonth);
+            saveLocalState();
+            renderAll();
+        }
+
+        function handleDirectNumberInput(scope, key, inputEl, workerId = null) {
+            if (!inputEl) return;
+            const rawVal = inputEl.value;
+            const sanitized = rawVal.replace(/[^0-9.,-]/g, '');
+            if (sanitized !== rawVal) inputEl.value = sanitized;
+            const numVal = parseNum(sanitized);
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+
+            if (scope === 'tax') {
+                if (!m.taxes || typeof m.taxes !== 'object') m.taxes = normalizeTaxesObj({});
+                m.taxes[key] = numVal;
+            } else if (scope === 'month') {
+                m[key] = numVal;
+            } else if (scope === 'worker' && workerId) {
+                if (!m.workerFinance || typeof m.workerFinance !== 'object') m.workerFinance = {};
+                const currentWf = m.workerFinance[workerId] || { salary: 0, advance: 0 };
+                m.workerFinance[workerId] = {
+                    salary: key === 'salary' ? numVal : parseNum(currentWf.salary),
+                    advance: key === 'advance' ? numVal : parseNum(currentWf.advance)
+                };
+                const row = inputEl.closest('tr');
+                if (row) {
+                    const sal = parseNum(m.workerFinance[workerId].salary);
+                    const adv = parseNum(m.workerFinance[workerId].advance);
+                    const remCell = row.querySelector('.worker-remaining-cell');
+                    const dedCell = row.querySelector('.worker-deducted-cell');
+                    if (remCell) remCell.textContent = formatDZD(sal - adv);
+                    if (dedCell) dedCell.textContent = formatDZD(adv);
+                }
+            }
+
+            scheduleCloudSave();
+            renderSummaryAndDrawerOnly();
+            renderCharts();
+        }
+
+        function transferRemainingToNextMonth() {
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const nextYm = getNextMonthStr(ym);
+            if (!nextYm) return;
+            const m = ensureMonthData(ym);
+            const totals = computeMonthTotals(m);
+            const remaining = Math.max(0, totals.netRemaining);
+            m.carriedOutToNextMonth = remaining;
+            const nextMonthObj = ensureMonthData(nextYm);
+            nextMonthObj.carriedIn = remaining;
+            nextMonthObj.updatedAt = new Date().toISOString();
+            saveLocalState();
+            flushCloudSaveNow();
+            renderAll();
+            showToast(`تم ترحيل ${formatDZD(remaining)} إلى الشهر ${nextYm}`, 'success');
+        }
+
+        function addDailyExpense(event) {
+            event.preventDefault();
+            const dateVal = document.getElementById('daily-exp-date').value || getTodayStr();
+            const labelVal = document.getElementById('daily-exp-label').value.trim();
+            const amountVal = parseNum(document.getElementById('daily-exp-amount').value);
+            if (!labelVal || amountVal <= 0) return;
+
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            if (!Array.isArray(m.dailyExpenses)) m.dailyExpenses = [];
+            m.dailyExpenses.unshift({
+                id: 'exp_' + Date.now(),
+                date: dateVal,
+                label: labelVal,
+                amount: amountVal
+            });
+
+            document.getElementById('daily-exp-label').value = '';
+            document.getElementById('daily-exp-amount').value = '';
+            scheduleCloudSave();
+            renderAll();
+            showToast('تمت إضافة المصروف اليومي بنجاح', 'success');
+        }
+
+        function deleteDailyExpense(expId) {
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            m.dailyExpenses = (m.dailyExpenses || []).filter(item => item.id !== expId);
+            scheduleCloudSave();
+            renderAll();
+            showToast('تم حذف المصروف اليومي', 'info');
+        }
+
+        function addDailyIncome(event) {
+            event.preventDefault();
+            const dateVal = document.getElementById('daily-inc-date').value || getTodayStr();
+            const typeVal = document.getElementById('daily-inc-type').value || 'recette';
+            const noteVal = document.getElementById('daily-inc-note').value.trim();
+            const amountVal = parseNum(document.getElementById('daily-inc-amount').value);
+            if (amountVal <= 0) return;
+
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            if (!Array.isArray(m.dailyIncomes)) m.dailyIncomes = [];
+            m.dailyIncomes.unshift({
+                id: 'inc_' + Date.now(),
+                date: dateVal,
+                type: typeVal,
+                label: noteVal || (typeVal === 'plastifieuse' ? 'آلة التغليف (Plastifieuse)' : 'مداخيل الفحص (Recette)'),
+                amount: amountVal
+            });
+
+            document.getElementById('daily-inc-note').value = '';
+            document.getElementById('daily-inc-amount').value = '';
+            scheduleCloudSave();
+            renderAll();
+            showToast('تمت إضافة المدخول اليومي بنجاح', 'success');
+        }
+
+        function deleteDailyIncome(incId) {
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            m.dailyIncomes = (m.dailyIncomes || []).filter(item => item.id !== incId);
+            scheduleCloudSave();
+            renderAll();
+            showToast('تم حذف المدخول اليومي', 'info');
+        }
+
+        function renderDailyIncomesTable() {
+            const tbody = document.getElementById('daily-income-tbody');
+            const emptyMsg = document.getElementById('empty-daily-income-msg');
+            if (!tbody) return;
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            const list = Array.isArray(m.dailyIncomes) ? m.dailyIncomes : [];
+
+            const dateInput = document.getElementById('daily-inc-date');
+            if (dateInput && !dateInput.value) dateInput.value = getTodayStr();
+
+            if (list.length === 0) {
+                tbody.innerHTML = '';
+                if (emptyMsg) emptyMsg.classList.remove('hidden');
+                return;
+            }
+            if (emptyMsg) emptyMsg.classList.add('hidden');
+
+            tbody.innerHTML = list.map(item => {
+                const isPlast = item.type === 'plastifieuse';
+                const badge = isPlast
+                    ? '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-700/30 text-sky-300 border border-sky-600/40">آلة التغليف (Plastifieuse)</span>'
+                    : '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-700/30 text-emerald-300 border border-emerald-600/40">مداخيل الفحص (Recette)</span>';
+                return `
+                    <tr class="hover:bg-charcoal-800/40 transition">
+                        <td class="py-3 px-4 font-mono text-xs text-zinc-300 whitespace-nowrap">${escapeHTML(item.date || '')}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">${badge}</td>
+                        <td class="py-3 px-4 text-xs text-zinc-200">${escapeHTML(item.label || '')}</td>
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-emerald-400 whitespace-nowrap">${formatDZD(item.amount)}</td>
+                        <td class="py-3 px-4 text-center no-print">
+                            <button type="button" onclick="deleteDailyIncome('${escapeHTML(item.id)}')" class="p-1.5 rounded-lg bg-charcoal-800 hover:bg-red-900/60 text-red-400 cursor-pointer" title="حذف">
+                                <i class="ph-bold ph-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderDailyExpensesTable() {
+            const tbody = document.getElementById('daily-expenses-tbody');
+            const emptyMsg = document.getElementById('empty-daily-msg');
+            if (!tbody) return;
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            const list = Array.isArray(m.dailyExpenses) ? m.dailyExpenses : [];
+
+            const dateInput = document.getElementById('daily-exp-date');
+            if (dateInput && !dateInput.value) dateInput.value = getTodayStr();
+
+            if (list.length === 0) {
+                tbody.innerHTML = '';
+                if (emptyMsg) emptyMsg.classList.remove('hidden');
+                return;
+            }
+            if (emptyMsg) emptyMsg.classList.add('hidden');
+
+            tbody.innerHTML = list.map(item => `
+                <tr class="hover:bg-charcoal-800/40 transition">
+                    <td class="py-3 px-4 font-mono text-xs text-zinc-300 whitespace-nowrap">${escapeHTML(item.date || '')}</td>
+                    <td class="py-3 px-4 text-xs text-zinc-200">${escapeHTML(item.label || '')}</td>
+                    <td class="py-3 px-4 font-mono text-xs font-bold text-red-400 whitespace-nowrap">${formatDZD(item.amount)}</td>
+                    <td class="py-3 px-4 text-center no-print">
+                        <button type="button" onclick="deleteDailyExpense('${escapeHTML(item.id)}')" class="p-1.5 rounded-lg bg-charcoal-800 hover:bg-red-900/60 text-red-400 cursor-pointer" title="حذف">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function computeMonthTotals(m) {
+            const dailyIncomesList = Array.isArray(m.dailyIncomes) ? m.dailyIncomes : [];
+            const recetteTotal = dailyIncomesList
+                .filter(item => (item.type || 'recette') === 'recette')
+                .reduce((acc, item) => acc + parseNum(item.amount), 0);
+            const plastifieuseTotal = dailyIncomesList
+                .filter(item => item.type === 'plastifieuse')
+                .reduce((acc, item) => acc + parseNum(item.amount), 0);
+            // مجموع المداخيل اليومية هو مداخيل الشهر
+            const dailyIncomesTotal = recetteTotal + plastifieuseTotal;
+            const baseIncome = parseNum(m.income);
+            const income = dailyIncomesTotal > 0 ? dailyIncomesTotal : baseIncome;
+            const carriedIn = parseNum(m.carriedIn);
+            // إجمالي المتاح = مداخيل الشهر + المبلغ المرحّل + آلة التغليف الشهرية
+            const totalAvailable = income + carriedIn + plastifieuseTotal;
+
+            let totalSalaries = 0;
+            let totalAdvances = 0;
+            let totalRemainingToWorkers = 0;
+
+            Object.keys(m.workerFinance || {}).forEach(wId => {
+                const wf = m.workerFinance[wId] || {};
+                const sal = parseNum(wf.salary);
+                const adv = parseNum(wf.advance);
+                totalSalaries += sal;
+                totalAdvances += adv;
+                totalRemainingToWorkers += (sal - adv);
+            });
+
+            const taxes = normalizeTaxesObj(m.taxes);
+            const taxesOnlyTotal =
+                parseNum(taxes.ifu) + parseNum(taxes.g50) + parseNum(taxes.taxe) +
+                parseNum(taxes.tpf) + parseNum(taxes.cnas) + parseNum(taxes.casnos) +
+                parseNum(taxes.irg) + parseNum(taxes.pvVignettes);
+            const finesTotal = parseNum(taxes.fines);
+            const taxesAndFinesTotal = taxesOnlyTotal + finesTotal;
+            const dailyTotal = (Array.isArray(m.dailyExpenses) ? m.dailyExpenses : [])
+                .reduce((acc, item) => acc + parseNum(item.amount), 0);
+            const totalExpenses = totalAdvances + taxesAndFinesTotal + dailyTotal;
+            const netRemaining = totalAvailable - totalExpenses;
+
+            return {
+                baseIncome, recetteTotal, plastifieuseTotal, dailyIncomesTotal,
+                income, carriedIn, totalAvailable,
+                totalSalaries, totalAdvances, totalRemainingToWorkers,
+                taxes, taxesOnlyTotal, finesTotal, taxesAndFinesTotal,
+                dailyTotal, totalExpenses, netRemaining
+            };
+        }
+
+        function renderSummaryAndDrawerOnly() {
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            const t = computeMonthTotals(m);
+            const nextYm = getNextMonthStr(ym);
+
+            const picker = document.getElementById('finance-month-picker');
+            if (picker && picker.value !== ym) picker.value = ym;
+
+            const printMonthEl = document.getElementById('print-month-label');
+            if (printMonthEl) printMonthEl.textContent = `الشهر المالي: ${ym}`;
+
+            const setText = (id, txt) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = txt;
+            };
+
+            setText('kpi-total-available', formatDZD(t.totalAvailable));
+            setText('kpi-income-sub', `مداخيل الشهر: ${formatDZD(t.income)} | مرحّل: ${formatDZD(t.carriedIn)}`);
+            setText('kpi-income-breakdown', `مداخيل الفحص: ${formatDZD(t.recetteTotal)} | آلة التغليف: ${formatDZD(t.plastifieuseTotal)}`);
+            setText('kpi-salaries-total', formatDZD(t.totalSalaries));
+            setText('kpi-salaries-sub', `تسبيقات: ${formatDZD(t.totalAdvances)} | متبقي للعمال: ${formatDZD(t.totalRemainingToWorkers)}`);
+            setText('kpi-taxes-expenses-total', formatDZD(t.taxesAndFinesTotal + t.dailyTotal));
+            setText('kpi-taxes-sub', `ضرائب وغرامات: ${formatDZD(t.taxesAndFinesTotal)} | يومية: ${formatDZD(t.dailyTotal)}`);
+            setText('kpi-net-remaining', formatDZD(t.netRemaining));
+            setText('kpi-net-status', t.netRemaining >= 0 ? 'فائض جاهز للترحيل للشهر الموالي' : 'عجز مالي في الشهر المحدد');
+            setText('next-month-badge', nextYm || '----/--');
+            setText('income-recette-month-total', formatDZD(t.recetteTotal));
+            setText('income-plastifieuse-month-total', formatDZD(t.plastifieuseTotal));
+            setText('income-all-month-total', formatDZD(t.dailyIncomesTotal));
+
+            const carriedOutInfo = document.getElementById('carried-out-info');
+            if (carriedOutInfo) {
+                if (parseNum(m.carriedOutToNextMonth) > 0) {
+                    carriedOutInfo.classList.remove('hidden');
+                    carriedOutInfo.textContent = `تم ترحيل ${formatDZD(m.carriedOutToNextMonth)} إلى الشهر ${nextYm}`;
+                } else {
+                    carriedOutInfo.classList.add('hidden');
+                }
+            }
+
+            const incInput = document.getElementById('monthly-income-input');
+            if (incInput && document.activeElement !== incInput) incInput.value = t.income > 0 ? String(t.income) : '0.00';
+            const cinInput = document.getElementById('carried-in-input');
+            if (cinInput && document.activeElement !== cinInput) cinInput.value = t.carriedIn > 0 ? String(t.carriedIn) : '';
+
+            const breakdownGrid = document.getElementById('all-items-breakdown-grid');
+            if (breakdownGrid) {
+                const items = [
+                    { label: 'IFU', val: t.taxes.ifu },
+                    { label: 'G50', val: t.taxes.g50 },
+                    { label: 'Taxe', val: t.taxes.taxe },
+                    { label: 'TPF', val: t.taxes.tpf },
+                    { label: 'CNAS', val: t.taxes.cnas },
+                    { label: 'CASNOS', val: t.taxes.casnos },
+                    { label: 'IRG', val: t.taxes.irg },
+                    { label: 'PV & Vignettes', val: t.taxes.pvVignettes },
+                    { label: 'الغرامات', val: t.taxes.fines },
+                    { label: 'مصاريف يومية', val: t.dailyTotal }
+                ];
+                breakdownGrid.innerHTML = items.map(it => `
+                    <div class="bg-charcoal-900/90 border border-charcoal-800 rounded-lg p-2 flex items-center justify-between gap-1">
+                        <span class="text-zinc-400 truncate">${escapeHTML(it.label)}</span>
+                        <span class="font-mono font-bold text-zinc-200 whitespace-nowrap">${Number(it.val || 0).toLocaleString('en-US')}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function syncTaxInputsFromState() {
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            const taxes = normalizeTaxesObj(m.taxes);
+            const map = {
+                'tax-ifu': taxes.ifu,
+                'tax-g50': taxes.g50,
+                'tax-taxe': taxes.taxe,
+                'tax-tpf': taxes.tpf,
+                'tax-cnas': taxes.cnas,
+                'tax-casnos': taxes.casnos,
+                'tax-irg': taxes.irg,
+                'tax-pv-vignettes': taxes.pvVignettes,
+                'tax-fines': taxes.fines
+            };
+            Object.keys(map).forEach(id => {
+                const el = document.getElementById(id);
+                if (el && document.activeElement !== el) {
+                    const v = parseNum(map[id]);
+                    el.value = v > 0 ? String(v) : '';
+                }
+            });
+        }
+
+        function renderSalariesTable() {
+            const tbody = document.getElementById('salaries-table-body');
+            const emptyMsg = document.getElementById('empty-workers-salary-msg');
+            if (!tbody) return;
+            if (!Array.isArray(workers) || workers.length === 0) {
+                tbody.innerHTML = '';
+                if (emptyMsg) emptyMsg.classList.remove('hidden');
+                return;
+            }
+            if (emptyMsg) emptyMsg.classList.add('hidden');
+            if (tbody.contains(document.activeElement)) return;
+
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const m = ensureMonthData(ym);
+            const wfMap = m.workerFinance || {};
+
+            tbody.innerHTML = workers.map(w => {
+                const wf = wfMap[w.id] || {};
+                const sal = parseNum(wf.salary);
+                const adv = parseNum(wf.advance);
+                return `
+                    <tr class="hover:bg-charcoal-800/40 transition">
+                        <td class="py-3 px-4">
+                            <div class="font-bold text-white">${escapeHTML(w.name || 'عامل')}</div>
+                            <div class="text-xs text-zinc-400">${escapeHTML(w.role || '')}</div>
+                        </td>
+                        <td class="py-3 px-4">
+                            <input type="text" inputmode="decimal" value="${sal > 0 ? sal : ''}" placeholder="0.00"
+                                oninput="handleDirectNumberInput('worker', 'salary', this, '${escapeHTML(w.id)}')"
+                                onchange="flushCloudSaveNow()"
+                                class="w-36 bg-charcoal-950 border border-charcoal-600 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-[rgb(35,35,255)]">
+                        </td>
+                        <td class="py-3 px-4">
+                            <input type="text" inputmode="decimal" value="${adv > 0 ? adv : ''}" placeholder="0.00"
+                                oninput="handleDirectNumberInput('worker', 'advance', this, '${escapeHTML(w.id)}')"
+                                onchange="flushCloudSaveNow()"
+                                class="w-36 bg-charcoal-950 border border-amber-600/50 rounded-lg px-2.5 py-1.5 font-mono text-xs text-amber-300 focus:outline-none focus:border-amber-400">
+                        </td>
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-emerald-400 worker-remaining-cell">${formatDZD(sal - adv)}</td>
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-amber-300 worker-deducted-cell">${formatDZD(adv)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderCharts() {
+            if (typeof Chart === 'undefined') return;
+            const activeYm = financeState.currentMonth || getCurrentMonthStr();
+            const monthsSet = new Set(Object.keys(financeState.months || {}));
+            monthsSet.add(activeYm);
+            const sortedMonths = Array.from(monthsSet).sort();
+
+            const labels = sortedMonths;
+            const incomeData = sortedMonths.map(ym => computeMonthTotals(ensureMonthData(ym)).income);
+            const expenseData = sortedMonths.map(ym => computeMonthTotals(ensureMonthData(ym)).totalExpenses);
+            const netData = sortedMonths.map(ym => computeMonthTotals(ensureMonthData(ym)).netRemaining);
+
+            const lineCtx = document.getElementById('trendLineChart');
+            if (lineCtx) {
+                if (trendChartInstance) trendChartInstance.destroy();
+                trendChartInstance = new Chart(lineCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [
+                            { label: 'المداخيل', data: incomeData, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', tension: 0.3, fill: true },
+                            { label: 'المصاريف', data: expenseData, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.15)', tension: 0.3, fill: true },
+                            { label: 'الصافي', data: netData, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.15)', tension: 0.3, fill: true }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: '#e4e4e7', font: { family: 'Cairo' } } } },
+                        scales: {
+                            x: { ticks: { color: '#d4d4d8' }, grid: { color: 'rgba(63,63,70,0.3)' } },
+                            y: { ticks: { color: '#a1a1aa' }, grid: { color: 'rgba(63,63,70,0.3)' } }
+                        }
+                    }
+                });
+            }
+
+            const curTotals = computeMonthTotals(ensureMonthData(activeYm));
+            const doughnutCtx = document.getElementById('expensesDoughnutChart');
+            if (doughnutCtx) {
+                if (doughnutChartInstance) doughnutChartInstance.destroy();
+                doughnutChartInstance = new Chart(doughnutCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['التسبيقات/الرواتب', 'الضرائب والاشتراكات', 'الغرامات', 'المصاريف اليومية'],
+                        datasets: [{
+                            data: [curTotals.totalAdvances, curTotals.taxesOnlyTotal, curTotals.finesTotal, curTotals.dailyTotal],
+                            backgroundColor: ['#f59e0b', 'rgb(35,35,255)', '#ef4444', '#10b981'],
+                            borderColor: '#1c1e24',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { color: '#e4e4e7', font: { family: 'Cairo' } } } }
+                    }
+                });
+            }
+
+            const barCtx = document.getElementById('taxesBarChart');
+            if (barCtx) {
+                if (taxesBarChartInstance) taxesBarChartInstance.destroy();
+                const tx = curTotals.taxes;
+                taxesBarChartInstance = new Chart(barCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['IFU', 'G50', 'Taxe', 'TPF', 'CNAS', 'CASNOS', 'IRG', 'PV/Vignettes', 'الغرامات'],
+                        datasets: [{
+                            label: 'المبلغ (DZD)',
+                            data: [tx.ifu, tx.g50, tx.taxe, tx.tpf, tx.cnas, tx.casnos, tx.irg, tx.pvVignettes, tx.fines],
+                            backgroundColor: [
+                                'rgba(35,35,255,0.75)', 'rgba(59,130,246,0.75)', 'rgba(99,102,241,0.75)',
+                                'rgba(16,185,129,0.75)', 'rgba(245,158,11,0.75)', 'rgba(168,85,247,0.75)',
+                                'rgba(6,182,212,0.75)', 'rgba(234,179,8,0.75)', 'rgba(239,68,68,0.85)'
+                            ],
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: '#e4e4e7', font: { family: 'Cairo' } } } },
+                        scales: {
+                            x: { ticks: { color: '#d4d4d8', font: { family: 'Cairo' } }, grid: { color: 'rgba(63,63,70,0.3)' } },
+                            y: { ticks: { color: '#a1a1aa' }, grid: { color: 'rgba(63,63,70,0.3)' } }
+                        }
+                    }
+                });
+            }
+        }
+
+        async function syncWorkersAndFinance(silent = false) {
+            if (hasUnsavedChanges) await pushToCloud(true);
+            await pullFromCloud(silent);
+        }
+
+        function openAddWorkerModal() {
+            const m = document.getElementById('add-worker-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+        function closeAddWorkerModal() {
+            const m = document.getElementById('add-worker-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+        function saveQuickWorker(event) {
+            event.preventDefault();
+            const name = document.getElementById('quick-worker-name').value.trim();
+            const role = document.getElementById('quick-worker-role').value.trim();
+            const salaryVal = parseNum(document.getElementById('quick-worker-salary').value);
+            if (!name || !role) return;
+
+            const newWorker = { id: 'w_' + Date.now(), name, role, badge: '', startTime: '07:00', endTime: '17:00' };
+            workers.push(newWorker);
+            if (salaryVal > 0) {
+                const m = ensureMonthData(financeState.currentMonth || getCurrentMonthStr());
+                m.workerFinance[newWorker.id] = { salary: salaryVal, advance: 0 };
+            }
+            document.getElementById('quick-worker-name').value = '';
+            document.getElementById('quick-worker-role').value = '';
+            document.getElementById('quick-worker-salary').value = '';
+            closeAddWorkerModal();
+            hasUnsavedChanges = true;
+            saveLocalState();
+            renderAll();
+            pushToCloud(false);
+            showToast(`تمت إضافة العامل (${name}) ومزامنته`, 'success');
+        }
+
+        function exportFinanceCSV() {
+            const ym = financeState.currentMonth || getCurrentMonthStr();
+            const t = computeMonthTotals(ensureMonthData(ym));
+            const rows = [
+                ['البند', 'القيمة (DZD)'],
+                ['الشهر', ym], ['مداخيل الشهر', t.income], ['مرحّل', t.carriedIn],
+                ['الرواتب', t.totalSalaries], ['التسبيقات', t.totalAdvances],
+                ['IFU', t.taxes.ifu], ['G50', t.taxes.g50], ['Taxe', t.taxes.taxe],
+                ['TPF', t.taxes.tpf], ['CNAS', t.taxes.cnas], ['CASNOS', t.taxes.casnos],
+                ['IRG', t.taxes.irg], ['PV/Vignettes', t.taxes.pvVignettes],
+                ['الغرامات', t.taxes.fines], ['المصاريف اليومية', t.dailyTotal],
+                ['الصافي المتبقي', t.netRemaining]
+            ];
+            const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `مالية_CTA_SAOUDI_${ym}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function openSourceCodeModal() {
+            const ta = document.getElementById('source-code-textarea');
+            if (ta) ta.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const m = document.getElementById('source-code-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+        function closeSourceCodeModal() {
+            const m = document.getElementById('source-code-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+        function copySourceHTML() {
+            const ta = document.getElementById('source-code-textarea');
+            if (!ta) return;
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            try { document.execCommand('copy'); showToast('تم نسخ الكود بالكامل', 'success'); } catch (e) {}
+        }
+        function downloadHTMLFile() {
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'finance_agence.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            if (!c) return;
+            const t = document.createElement('div');
+            const cls = type === 'success' ? 'border-emerald-600 text-emerald-300' :
+                        type === 'warning' ? 'border-amber-600 text-amber-300' :
+                        type === 'error' ? 'border-red-600 text-red-300' : 'border-zinc-600 text-white';
+            t.className = `px-4 py-2.5 rounded-xl border bg-charcoal-900 shadow-xl text-xs font-bold ${cls}`;
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => t.remove(), 3500);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function renderAll() {
+            renderSummaryAndDrawerOnly();
+            syncTaxInputsFromState();
+            renderSalariesTable();
+            renderDailyIncomesTable();
+            renderDailyExpensesTable();
+            renderCharts();
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (hasUnsavedChanges) {
+                saveLocalState();
+                try {
+                    if (navigator.sendBeacon) {
+                        navigator.sendBeacon(CLOUD_SYNC_URL, JSON.stringify(buildCompactFinancePayload()));
+                    }
+                } catch (e) {}
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            initPWA();
+            updateHeaderClockAndDates();
+            setInterval(updateHeaderClockAndDates, 1000);
+            loadLocalState();
+            const picker = document.getElementById('finance-month-picker');
+            if (picker) picker.value = financeState.currentMonth || getCurrentMonthStr();
+            renderAll();
+            await pullFromCloud(true);
+        });
+    </script>
+</body>
+</html>

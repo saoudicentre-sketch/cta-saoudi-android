@@ -1,0 +1,6 @@
+{
+  "name": "C.T.A. SAOUDI",
+  "description": "تطبيق الإدارة المالية والمحاسبية لوكالة المراقبة التقنية للسيارات C.T.A. SAOUDI (DZD)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
