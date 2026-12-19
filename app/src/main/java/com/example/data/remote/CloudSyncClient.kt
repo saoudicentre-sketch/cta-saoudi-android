@@ -40,7 +40,8 @@ class CloudSyncClient(
             val cleanUrl = baseUrl.trim()
             require(cleanUrl.isNotBlank()) { "رابط المزامنة فارغ" }
             val sep = if (cleanUrl.contains("?")) "&" else "?"
-            val url = "${cleanUrl}${sep}action=read&t=${System.currentTimeMillis()}"
+            val requestId = System.currentTimeMillis()
+            val url = "${cleanUrl}${sep}action=read&callback=ctaAndroid_$requestId&t=$requestId"
             val request = Request.Builder()
                 .url(url)
                 .get()
@@ -71,7 +72,8 @@ class CloudSyncClient(
             if (payload.length <= 5000) {
                 val sep = if (cleanUrl.contains("?")) "&" else "?"
                 val encoded = URLEncoder.encode(payload, "UTF-8")
-                val url = "${cleanUrl}${sep}action=save&payload=$encoded&t=${System.currentTimeMillis()}"
+                val requestId = System.currentTimeMillis()
+                val url = "${cleanUrl}${sep}action=save&payload=$encoded&callback=ctaAndroid_$requestId&t=$requestId"
                 val req = Request.Builder().url(url).get().build()
                 runCatching {
                     client.newCall(req).execute().use { resp ->
